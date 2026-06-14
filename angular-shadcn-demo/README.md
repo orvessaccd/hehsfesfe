@@ -6,21 +6,12 @@
 
 | 技术 | 角色 | 说明 |
 |------|------|------|
-| **Angular 22** | 主框架 | Standalone Components、OnPush/Eager 变更检测 |
-| **Sass (SCSS)** | 主样式 | 变量、Mixin、主题、shadcn 组件样式（纯 Sass，无 Tailwind） |
+| **Angular 22** | 主框架 | Standalone Components |
+| **Tailwind CSS** | 主样式 | shadcn/ui 设计系统基础 |
+| **Sass (SCSS)** | 辅助样式 | 全局布局、动画补充 |
 | **Emotion** (`@emotion/css`) | 辅助样式 | 动态 CSS-in-JS（消息气泡、连接状态） |
 | **Socket.IO** | 实时通信 | WebSocket 双向通信 |
-| **shadcn/ui** | UI 组件 | Sass 实现的 Button、Card、Input、Badge |
-
-## Sass 架构
-
-```
-src/styles/
-├── _variables.scss   # 设计令牌（颜色、间距、字体）
-├── _mixins.scss      # 可复用 Mixin（flex、button、input、动画）
-├── _theme.scss       # 浅色/深色主题 CSS 变量
-└── _components.scss  # shadcn 风格组件样式
-```
+| **shadcn/ui** | UI 组件 | Tailwind + CVA 实现的 Button、Card、Input、Badge |
 
 ## 功能
 
@@ -60,9 +51,9 @@ cd backend && PORT=3088 node server.js
 ```
 angular-shadcn-demo/
 ├── frontend/
-│   ├── src/styles/          # Sass 设计系统
-│   ├── src/app/components/ui/  # shadcn 风格组件
-│   ├── src/app/pages/chat/     # 聊天页面
-│   └── src/app/services/       # Socket + Emotion 服务
-└── backend/                 # Express + Socket.IO 服务
+│   ├── src/app/components/ui/   # shadcn 风格组件
+│   ├── src/app/pages/chat/      # 聊天页面
+│   ├── src/app/services/        # Socket + Emotion 服务
+│   └── src/styles.scss          # Tailwind + Sass 补充
+└── backend/                     # Express + Socket.IO 服务
 ```
