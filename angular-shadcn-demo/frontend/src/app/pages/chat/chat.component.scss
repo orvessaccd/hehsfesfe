@@ -1,0 +1,15 @@
+// Sass 组件级样式补充
+:host {
+  display: block;
+  width: 100%;
+}
+
+.chat-header-gradient {
+  background: linear-gradient(
+    90deg,
+    hsl(var(--primary)) 0%,
+    hsl(262, 83%, 58%) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
