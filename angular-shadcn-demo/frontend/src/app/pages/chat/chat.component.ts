@@ -1,5 +1,5 @@
-import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewChecked } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, OnDestroy, ViewChild, ElementRef, AfterViewChecked, ChangeDetectionStrategy } from '@angular/core';
+
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
 import { SocketService, ChatMessage, OnlineUser } from '../../services/socket.service';
@@ -21,7 +21,6 @@ import { environment } from '../../../environments/environment';
   selector: 'app-chat',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     ButtonComponent,
     CardComponent,
@@ -31,9 +30,10 @@ import { environment } from '../../../environments/environment';
     CardContentComponent,
     CardFooterComponent,
     InputComponent,
-    BadgeComponent,
-  ],
+    BadgeComponent
+],
   templateUrl: './chat.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './chat.component.scss',
 })
 export class ChatComponent implements OnInit, OnDestroy, AfterViewChecked {

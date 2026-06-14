@@ -1,0 +1,46 @@
+@use 'variables' as *;
+
+// ============================================================
+// 主题 — 通过 Sass 变量生成 CSS 自定义属性，支持深色模式
+// ============================================================
+
+:root {
+  --background:    #ffffff;
+  --foreground:    #0f172a;
+  --card-bg:       #ffffff;
+  --card-fg:       #0f172a;
+  --primary:       #{$color-primary};
+  --primary-fg:    #{$color-primary-fg};
+  --secondary:     #f1f5f9;
+  --secondary-fg:  #1e293b;
+  --muted:         #f1f5f9;
+  --muted-fg:      #64748b;
+  --accent:        #f1f5f9;
+  --accent-fg:     #1e293b;
+  --destructive:   #{$color-destructive};
+  --destructive-fg: #{$color-destructive-fg};
+  --border:        #e2e8f0;
+  --input-border:  #e2e8f0;
+  --ring-color:    #{$color-primary};
+  --radius:        #{$radius-md};
+}
+
+.dark {
+  --background:    #0f172a;
+  --foreground:    #f8fafc;
+  --card-bg:       #0f172a;
+  --card-fg:       #f8fafc;
+  --primary:       #60a5fa;
+  --primary-fg:    #0f172a;
+  --secondary:     #1e293b;
+  --secondary-fg:  #f8fafc;
+  --muted:         #1e293b;
+  --muted-fg:      #94a3b8;
+  --accent:        #1e293b;
+  --accent-fg:     #f8fafc;
+  --destructive:   #7f1d1d;
+  --destructive-fg: #f8fafc;
+  --border:        #1e293b;
+  --input-border:  #1e293b;
+  --ring-color:    #3b82f6;
+}

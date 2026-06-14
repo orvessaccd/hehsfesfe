@@ -1,15 +1,33 @@
-// Sass 组件级样式补充
+@use '../../../styles/variables' as *;
+
+// 组件级 Sass 补充（主样式在全局 _components.scss）
 :host {
   display: block;
   width: 100%;
 }
 
-.chat-header-gradient {
-  background: linear-gradient(
-    90deg,
-    hsl(var(--primary)) 0%,
-    hsl(262, 83%, 58%) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+// 登录卡片入场动画
+:host .card--login {
+  animation: fadeUp 0.4s ease-out;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// 聊天布局入场
+:host .chat-layout {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
 }

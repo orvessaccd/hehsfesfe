@@ -1,0 +1,285 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ============================================================
+// shadcn/ui 风格组件 — 纯 Sass 实现
+// ============================================================
+
+// --- Button ---
+.btn {
+  @include button-base;
+
+  &--default {
+    @include button-variant(var(--primary), var(--primary-fg), #{$color-primary-hover});
+  }
+
+  &--destructive {
+    @include button-variant(var(--destructive), var(--destructive-fg), #{$color-destructive-hover});
+  }
+
+  &--outline {
+    background: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--input-border);
+
+    &:hover:not(:disabled) {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+
+  &--secondary {
+    @include button-variant(var(--secondary), var(--secondary-fg), #e2e8f0);
+  }
+
+  &--ghost {
+    background: transparent;
+    color: var(--foreground);
+
+    &:hover:not(:disabled) {
+      background: var(--accent);
+      color: var(--accent-fg);
+    }
+  }
+
+  &--sm {
+    height: 2.25rem;
+    padding: 0 $spacing-md;
+  }
+
+  &--default-size {
+    height: 2.5rem;
+    padding: 0 $spacing-md;
+  }
+
+  &--lg {
+    height: 2.75rem;
+    padding: 0 $spacing-xl;
+  }
+}
+
+// --- Card ---
+.card {
+  @include card-base;
+
+  &--full-width { width: 100%; }
+  &--login      { max-width: $login-max-width; }
+  &--flex-col   { display: flex; flex-direction: column; height: 100%; }
+  &--sidebar    { @include respond-lg { grid-column: span 1; } }
+  &--main       { @include respond-lg { grid-column: span 3; } }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    padding: $spacing-lg;
+
+    &--compact { padding-bottom: $spacing-md; }
+    &--bordered { border-bottom: 1px solid var(--border); }
+  }
+
+  &__title {
+    font-size: $font-size-2xl;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    margin: 0;
+
+    &--lg { font-size: $font-size-lg; }
+  }
+
+  &__description {
+    font-size: $font-size-sm;
+    color: var(--muted-fg);
+    margin: 0;
+  }
+
+  &__content {
+    padding: $spacing-lg;
+    padding-top: 0;
+
+    &--scroll {
+      flex: 1;
+      overflow-y: auto;
+      @include scrollbar-thin;
+    }
+
+    &--gap {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    padding: $spacing-lg;
+    padding-top: 0;
+
+    &--between { justify-content: space-between; }
+    &--bordered { border-top: 1px solid var(--border); padding-top: $spacing-md; }
+    &--input-row { gap: $spacing-sm; width: 100%; }
+  }
+}
+
+// --- Input ---
+.input {
+  @include input-base;
+
+  &--flex-1 { flex: 1; }
+}
+
+// --- Badge ---
+.badge {
+  @include badge-base;
+
+  &--default {
+    background: var(--primary);
+    color: var(--primary-fg);
+    border: 1px solid transparent;
+  }
+
+  &--secondary {
+    background: var(--secondary);
+    color: var(--secondary-fg);
+    border: 1px solid transparent;
+  }
+
+  &--destructive {
+    background: var(--destructive);
+    color: var(--destructive-fg);
+    border: 1px solid transparent;
+  }
+
+  &--outline {
+    background: transparent;
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+
+  &--self {
+    margin-left: auto;
+    font-size: 0.65rem;
+  }
+}
+
+// --- 用户头像 ---
+.user-avatar {
+  @include flex-center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: $radius-full;
+  color: #fff;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.user-row {
+  @include flex-center;
+  gap: $spacing-sm;
+  padding: $spacing-sm;
+  border-radius: $radius-md;
+  transition: background $transition-fast;
+
+  &:hover {
+    background: var(--muted);
+  }
+
+  &__name {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    @include truncate;
+  }
+}
+
+// --- 消息气泡 ---
+.message {
+  @include slide-in-animation;
+  display: flex;
+
+  &--own   { justify-content: flex-end; }
+  &--other { justify-content: flex-start; }
+
+  &__bubble {
+    max-width: 70%;
+    padding: $spacing-sm $spacing-md;
+
+    &--own {
+      background: rgba($color-primary, 0.1);
+    }
+
+    &--other {
+      background: var(--muted);
+    }
+  }
+
+  &__meta {
+    @include flex-center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-xs;
+    justify-content: flex-start;
+  }
+
+  &__author {
+    font-size: $font-size-xs;
+    font-weight: 600;
+  }
+
+  &__time {
+    font-size: $font-size-xs;
+    color: var(--muted-fg);
+  }
+
+  &__text {
+    font-size: $font-size-sm;
+    word-break: break-word;
+    margin: 0;
+  }
+}
+
+// --- 状态行 ---
+.status-row {
+  @include flex-center;
+  gap: $spacing-sm;
+  justify-content: flex-start;
+}
+
+.header-row {
+  @include flex-between;
+}
+
+.action-group {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.badge-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+}
+
+.empty-state {
+  @include flex-center;
+  height: 100%;
+  color: var(--muted-fg);
+  font-size: $font-size-sm;
+}
+
+.message-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: $spacing-md;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-md;
+  @include scrollbar-thin;
+}

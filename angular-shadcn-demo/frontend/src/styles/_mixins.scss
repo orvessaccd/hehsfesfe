@@ -1,0 +1,147 @@
+@use 'variables' as *;
+
+// ============================================================
+// Sass Mixins — 可复用样式片段
+// ============================================================
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin focus-ring {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring-color), 0 0 0 4px var(--background);
+}
+
+@mixin truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin card-base {
+  border-radius: $radius-lg;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--card-fg);
+  box-shadow: $shadow-sm;
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-sm;
+  white-space: nowrap;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  font-family: $font-family;
+  transition: background $transition-fast, color $transition-fast, border-color $transition-fast;
+  cursor: pointer;
+  border: none;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+}
+
+@mixin button-variant($bg, $fg, $hover-bg) {
+  background: $bg;
+  color: $fg;
+
+  &:hover:not(:disabled) {
+    background: $hover-bg;
+  }
+}
+
+@mixin input-base {
+  display: flex;
+  height: 2.5rem;
+  width: 100%;
+  border-radius: $radius-md;
+  border: 1px solid var(--input-border);
+  background: var(--background);
+  padding: $spacing-sm $spacing-md;
+  font-size: $font-size-sm;
+  font-family: $font-family;
+  color: var(--foreground);
+  transition: border-color $transition-fast, box-shadow $transition-fast;
+
+  &::placeholder {
+    color: var(--muted-fg);
+  }
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+@mixin badge-base {
+  display: inline-flex;
+  align-items: center;
+  border-radius: $radius-full;
+  padding: 0.125rem 0.625rem;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  transition: background $transition-fast;
+}
+
+@mixin scrollbar-thin {
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--muted);
+    border-radius: $radius-full;
+  }
+}
+
+@mixin slide-in-animation {
+  animation: slideIn $transition-slow ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@mixin pulse-dot {
+  animation: pulse 2s infinite;
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.5; }
+  }
+}
+
+// 响应式
+@mixin respond-lg {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
